@@ -12,20 +12,20 @@ const HeartsBackground = memo(function HeartsBackground() {
     const newHearts = Array.from({ length: 25 }).map((_, i) => ({
       id: i,
       left: `${Math.random() * 100}%`,
-      delay: Math.random() * 5,
-      duration: Math.random() * 10 + 10 
+      delay: Math.random() * 0.5,
+      duration: Math.random() * 10 + 10
     }));
     setHearts(newHearts);
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-10">
       {hearts.map((heart) => (
         <motion.div
           key={heart.id}
           initial={{ y: '110vh', opacity: 0, scale: 0.5 }}
-          animate={{ 
-            y: '-10vh', 
+          animate={{
+            y: '-10vh',
             opacity: [0, 0.8, 0],
             scale: [0.5, 1, 0.5],
             x: ['-20px', '20px', '-20px']
@@ -38,7 +38,7 @@ const HeartsBackground = memo(function HeartsBackground() {
           }}
           style={{ left: heart.left, position: 'absolute' }}
         >
-          <Heart fill="currentColor" className="text-pink-300/20 w-6 h-6 sm:w-10 sm:h-10 blur-[1px]" />
+          <Heart fill="currentColor" className="text-red-500/60 w-6 h-6 sm:w-10 sm:h-10" />
         </motion.div>
       ))}
     </div>

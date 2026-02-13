@@ -3,22 +3,26 @@ import { useState, useEffect } from 'react';
 
 // עדכן כאן את תאריך ההתחלה המדויק שלכם (שנה, חודש-1, יום)
 // שים לב: חודשים ב-JS מתחילים מ-0 (יוני = 6)
-const startDate = new Date(2025, 6, 21); 
+const startDate = new Date(2025, 5, 21);
+
+function calculateTimeLeft() {
+  const now = new Date();
+  const difference = now.getTime() - startDate.getTime();
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / 1000 / 60) % 60),
+    seconds: Math.floor((difference / 1000) % 60)
+  };
+}
 
 export default function TimeCounter() {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const now = new Date();
-      const difference = now.getTime() - startDate.getTime();
-
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / 1000 / 60) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
-
-      setTimeLeft({ days, hours, minutes, seconds });
+      setTimeLeft(calculateTimeLeft());
     }, 1000);
 
     return () => clearInterval(interval);
